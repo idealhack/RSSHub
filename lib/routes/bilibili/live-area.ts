@@ -52,14 +52,16 @@ async function handler(ctx) {
 
     for (const parentArea of nameResponse.data.data) {
         for (const area of parentArea.list) {
-            if (area.id === areaID) {
-                parentTitle = parentArea.name;
-                const parentID: string = parentArea.id;
-                areaTitle = area.name;
-                // cateID = area.cate_id;
-                areaLink = `https://live.bilibili.com/p/eden/area-tags?parentAreaId=${parentID}&areaId=${areaID}`;
-                break;
+            if (area.id !== areaID) {
+                continue;
             }
+
+            parentTitle = parentArea.name;
+            const parentID: string = parentArea.id;
+            areaTitle = area.name;
+            // cateID = area.cate_id;
+            areaLink = `https://live.bilibili.com/p/eden/area-tags?parentAreaId=${parentID}&areaId=${areaID}`;
+            break;
         }
     }
 
@@ -79,7 +81,6 @@ async function handler(ctx) {
         item: data.map((item) => ({
             title: `${item.uname} ${item.title}`,
             description: `${item.uname} ${item.title}`,
-            pubDate: new Date().toUTCString(),
             guid: `https://live.bilibili.com/${item.roomid} ${item.title}`,
             link: `https://live.bilibili.com/${item.roomid}`,
         })),
